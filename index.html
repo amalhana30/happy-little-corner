@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Happy Little Corner ♡</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff1f7;color:#75465f;font-family:Arial,sans-serif;text-align:center}
+header{padding:35px 15px}
+h1{color:#d66b9a;font-size:32px}
+main{max-width:650px;margin:auto;padding:15px}
+.card{background:white;border-radius:24px;padding:25px 15px;margin:18px 0;box-shadow:0 5px 20px #edc8d9}
+.emoji{font-size:48px}
+h2{color:#cf6b99}
+p{line-height:1.6}
+button{background:#f5c3db;color:#75465f;border:0;border-radius:22px;padding:13px 18px;margin:6px;font-weight:bold;cursor:pointer}
+button:hover{background:#eda9cb}
+.result{background:#fff0f6;padding:18px;border-radius:15px;margin-top:15px;min-height:45px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;padding:10px}
+.hidden{display:none}
+footer{padding:25px;color:#b18ba0}
+</style>
+</head>
+<body>
+
+<header>
+<div class="emoji">🎀🌷✨</div>
+<h1>The Happy Little Corner ♡</h1>
+<p>A little place to escape reality!</p>
+<p>Games, giggles and a sprinkle of magic 💗</p>
+</header>
+
+<nav>
+<button onclick="show('home')">🏡 Home</button>
+<button onclick="show('gift')">🎁 Surprise</button>
+<button onclick="show('fortune')">🔮 Fortune</button>
+<button onclick="show('quiz')">💗 Quiz</button>
+<button onclick="show('game')">🎨 Game</button>
+</nav>
+
+<main>
+<section id="home" class="card">
+<div class="emoji">🧸</div>
+<h2>Welcome, little sunshine!</h2>
+<p>Pick something below and let the magic begin.</p>
+<button onclick="show('gift')">Find a surprise ♡</button>
+</section>
+
+<section id="gift" class="card hidden">
+<div class="emoji">🎁</div>
+<h2>Your mystery gift</h2>
+<p>A little surprise is waiting for you!</p>
+<button onclick="reveal()">OPEN MY GIFT</button>
+<div id="giftResult" class="result">Don't be shy! 💕</div>
+</section>
+
+<section id="fortune" class="card hidden">
+<div class="emoji">🔮</div>
+<h2>Fortune cookie</h2>
+<button onclick="predict()">REVEAL MY FORTUNE</button>
+<div id="fortuneResult" class="result">Your future is a mystery...</div>
+</section>
+
+<section id="quiz" class="card hidden">
+<div class="emoji">💗</div>
+<h2>What's your vibe?</h2>
+<p>Choose your perfect weekend:</p>
+<button onclick="vibe('dreamer')">Cosy day indoors ☁️</button>
+<button onclick="vibe('adventurer')">Explore somewhere new 🌍</button>
+<button onclick="vibe('sunshine')">Friends and fun 💐</button>
+<div id="quizResult" class="result">Let's discover you!</div>
+</section>
+
+<section id="game" class="card hidden">
+<div class="emoji">🌈</div>
+<h2>Guess the colour!</h2>
+<p>Find the secret colour.</p>
+<div id="colours"></div>
+<div id="gameResult" class="result">Pick a colour!</div>
+<button onclick="newGame()">PLAY AGAIN</button>
+</section>
+</main>
+
+<footer>Made with ♡ and a little bit of magic 🌸</footer>
+
+<script>
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+const gifts=[
+"You deserve a big hug today! 🧸",
+"Something lovely is coming your way! 🌷",
+"Never forget how special you are! 💗",
+"Your smile makes the world brighter! ☀️"
+];
+const fortunes=[
+"Something wonderful is around the corner! 🌸",
+"Trust yourself. You're doing amazing! 💗",
+"Your next adventure will be magical! 🦋",
+"Good things take time. Keep going! ✨"
+];
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function reveal(){document.getElementById('giftResult').textContent=pick(gifts)}
+function predict(){document.getElementById('fortuneResult').textContent=pick(fortunes)}
+function vibe(v){
+const r={
+dreamer:"You're a sweet dreamer, full of imagination! ☁️",
+adventurer:"You're a curious explorer! 🌍",
+sunshine:"You're everyone's little ray of sunshine! ☀️"
+};
+document.getElementById('quizResult').textContent=r[v];
+}
+const palette=[
+{name:"PINK",hex:"#ff8fbd"},
+{name:"PURPLE",hex:"#a88be8"},
+{name:"YELLOW",hex:"#f6d65c"},
+{name:"BLUE",hex:"#78c8ee"}
+];
+let secret;
+function newGame(){
+secret=pick(palette);
+const area=document.getElementById('colours');
+area.innerHTML="";
+palette.forEach(c=>{
+let b=document.createElement('button');
+b.textContent=c.name;
+b.style.background=c.hex;
+b.onclick=()=>{
+document.getElementById('gameResult').textContent=
+c===secret?"YOU WON!! Colour genius! 🎉":"Not quite! Try again 💕";
+};
+area.appendChild(b);
+});
+document.getElementById('gameResult').textContent="Find the secret colour!";
+}
+newGame();
+</script>
+</body>
+</html>
